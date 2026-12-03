@@ -1,0 +1,25 @@
+--- scan.yml
++++ scan.yml
+@@ -12,13 +12,21 @@
+ jobs:
+   packages:
+     runs-on: ubuntu-latest
++    # Only this job may write its results to code scanning.
++    permissions:
++      contents: read
++      security-events: write
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: anchore/sbom-action@cbc38865ddc58538a945a03d89c790e960422bf2 # v0.24.4
+         with:
+           path: .
+       - uses: anchore/scan-action@82049099348cd4edcc94d22cafd8f1e9f8493321 # v7.4.3
++        id: grype
+         with:
+           path: .
+           fail-build: false
+-          output-format: table
++          output-format: sarif
++      - uses: github/codeql-action/upload-sarif@e274593ecfcbcdc39c8f034978d84614cebcb71d # v4.39.5
++        with:
++          sarif_file: ${{ steps.grype.outputs.sarif }}
