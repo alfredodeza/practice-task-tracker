@@ -36,8 +36,8 @@ def tasks():
 @app.get("/search")
 def search():
     words = request.args.get("q", "")
-    query = f"SELECT title, done FROM tasks WHERE title LIKE '%{words}%'"
-    rows = database().execute(query).fetchall()
+    query = "SELECT title, done FROM tasks WHERE title LIKE ?"
+    rows = database().execute(query, (f"%{words}%",)).fetchall()
     return as_json(rows)
 
 
