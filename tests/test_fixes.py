@@ -73,6 +73,8 @@ def test_bandit_flags_the_query_then_passes_then_flags_debug(tmp_path):
     start = tmp_path / "start"
     start.mkdir()
     app = patched(start, "app.py")
+    if "debug=True" in app.read_text():  # debug mode on: take it back out to see the start
+        subprocess.run(["patch", "-s", "-R", str(app), str(FIXES / "debug-mode.patch")], check=True)
     if "LIKE ?" in app.read_text():  # already fixed: take the fix back out to see the start
         subprocess.run(["patch", "-s", "-R", str(app), str(FIXES / "parameterized-query.patch")], check=True)
     assert "B608" in bandit(app).stdout
