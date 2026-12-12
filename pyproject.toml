@@ -12,7 +12,7 @@ dependencies = [
 dev = [
     "bandit==1.9.4",
     # An older pytest on purpose: it has a published security advisory too.
-    "pytest==9.0.2",
+    "pytest==9.2.0",
 ]
 
 [tool.pytest.ini_options]
